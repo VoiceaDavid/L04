@@ -8,12 +8,12 @@ def triple(n):
 
 def can_vote(age):
     """True if the person is 18 or older"""
-    return age > 18
+    return age >= 18
 
 
 def largest(numbers):
     """The largest number in the list, or None if the list is empty"""
-    return max(numbers)
+    return max(numbers) if numbers else None
 
 
 def count_words(text):
@@ -23,5 +23,7 @@ def count_words(text):
 
 def read_note(name):
     """The text of notes/<name>.txt. A name that contains "/" or ".." is rejected with ValueError"""
+    if "/" in name or ".." in name:
+        raise ValueError("Invalid name")
     with open(os.path.join("notes", name + ".txt")) as f:
         return f.read()
